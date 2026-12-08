@@ -1,0 +1,1244 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PC_ODATA4",
+      "label": "NetOps OData4",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "yesoreyeram-infinity-datasource",
+      "pluginName": "Infinity"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "datasource",
+      "id": "yesoreyeram-infinity-datasource",
+      "name": "Infinity",
+      "version": ""
+    }
+  ],
+  "id": null,
+  "panels": [
+    {
+      "gridPos": {
+        "h": 2,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 20,
+      "options": {
+        "content": "<a href=\"./d/curated-netflow-top-protocols/top-protocols-by-interface-group?${__url_time_range}&${InterfaceGroup:queryparam}&var-Protocol=Bytes ge 0&${__url_time_range}\" style=\"font-weight: bold;\">Clear Protocol Filter (reset to All)</a>",
+        "mode": "html"
+      },
+      "title": "",
+      "type": "text"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "View Conversations for this Protocol",
+              "url": "d/curated-netflow-top-protocols/top-protocols-by-interface-group?${InterfaceGroup:queryparam}&var-Protocol=Protocol eq '${__data.fields[\"Protocol\"]}'&${__url_time_range}"
+            }
+          ],
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 2
+      },
+      "id": 1,
+      "options": {
+        "displayLabels": [
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "values": []
+        },
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [],
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Protocol",
+              "type": "string"
+            },
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv}))&$apply=groupby((Protocol),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=20&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Traffic Distribution by Protocol",
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "View Conversations for this Protocol",
+              "url": "d/curated-netflow-top-protocols/top-protocols-by-interface-group?${InterfaceGroup:queryparam}&var-Protocol=Protocol eq '${__data.fields[\"Protocol\"]}'&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 8,
+        "y": 2
+      },
+      "id": 2,
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [],
+          "values": true
+        },
+        "showUnfilled": true
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Protocol",
+              "type": "string"
+            },
+            {
+              "selector": "TotalFlows",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv}))&$apply=groupby((Protocol),aggregate(FlowCount with sum as TotalFlows))&$orderby=TotalFlows desc&$top=10&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Top Protocols by Flow Count",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-BlPu"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "View Conversations for this Protocol",
+              "url": "d/curated-netflow-top-protocols/top-protocols-by-interface-group?${InterfaceGroup:queryparam}&var-Protocol=Protocol eq '${__data.fields[\"Protocol\"]}'&${__url_time_range}"
+            }
+          ],
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 2
+      },
+      "id": 3,
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [],
+          "values": true
+        },
+        "showUnfilled": true
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Protocol",
+              "type": "string"
+            },
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv}))&$apply=groupby((Protocol),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=10&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Top Protocols by Traffic Volume",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Traffic Volume"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "gauge"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 11
+      },
+      "id": 19,
+      "options": {},
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "SourceIP",
+              "type": "string"
+            },
+            {
+              "selector": "DestinationIP",
+              "type": "string"
+            },
+            {
+              "selector": "TrafficVolume",
+              "type": "number"
+            },
+            {
+              "selector": "Flows",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv})) and (${Protocol:raw})&$apply=groupby((SourceIP,DestinationIP),aggregate(Bytes mul 1.0 with sum as TrafficVolume,FlowCount with sum as Flows))&$orderby=TrafficVolume desc&$top=100&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Conversations by Host — Protocol: ${Protocol:text}",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "TrafficVolume": "Traffic Volume"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "desc": true,
+                "field": "Traffic Volume"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 25,
+            "stacking": {
+              "mode": "normal"
+            }
+          },
+          "displayName": "${__field.labels.Protocol}",
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Timestamp",
+              "type": "timestamp_epoch_s"
+            },
+            {
+              "selector": "Protocol",
+              "type": "string"
+            },
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "timeseries",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv})) and (${Protocol:raw})&$apply=groupby((Timestamp,Protocol),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=Timestamp asc&$top=20000&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Protocol Traffic Over Time — Protocol: ${Protocol:text}",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Traffic Volume"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "gauge"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 29
+      },
+      "id": 5,
+      "options": {},
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "InInterfaceID",
+              "text": "InterfaceID",
+              "type": "number"
+            },
+            {
+              "selector": "Protocol",
+              "type": "string"
+            },
+            {
+              "selector": "TrafficVolume",
+              "type": "number"
+            },
+            {
+              "selector": "Flows",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv})) and (${Protocol:raw}) and InInterfaceID ne -1&$apply=groupby((InInterfaceID,Protocol),aggregate(Bytes mul 1.0 with sum as TrafficVolume,FlowCount with sum as Flows))&$orderby=TrafficVolume desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "OutInterfaceID",
+              "text": "InterfaceID",
+              "type": "number"
+            },
+            {
+              "selector": "Protocol",
+              "type": "string"
+            },
+            {
+              "selector": "TrafficVolume",
+              "type": "number"
+            },
+            {
+              "selector": "Flows",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "B",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv})) and (${Protocol:raw}) and OutInterfaceID ne -1&$apply=groupby((OutInterfaceID,Protocol),aggregate(Bytes mul 1.0 with sum as TrafficVolume,FlowCount with sum as Flows))&$orderby=TrafficVolume desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "ID",
+              "text": "InterfaceID",
+              "type": "number"
+            },
+            {
+              "selector": "Name",
+              "text": "Interface",
+              "type": "string"
+            },
+            {
+              "selector": "flowdevice.Name",
+              "text": "Device",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "C",
+          "root_selector": "value",
+          "source": "url",
+          "type": "json",
+          "url": "/flowinboundinterfaces?$expand=flowdevice($select=Name)&$select=ID,Name&$top=100&$format=json",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Interfaces & Protocols — Protocol: ${Protocol:text}",
+      "transformations": [
+        {
+          "filter": {
+            "id": "byRefId",
+            "options": "A|B"
+          },
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "InterfaceID",
+            "mode": "outerTabular"
+          }
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "filters": [
+              {
+                "config": {
+                  "id": "isNotNull",
+                  "options": {}
+                },
+                "fieldName": "TrafficVolume"
+              }
+            ],
+            "match": "all",
+            "type": "include"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "InterfaceID": true
+            },
+            "indexByName": {
+              "Device": 0,
+              "Flows": 3,
+              "Interface": 1,
+              "Protocol": 2,
+              "TrafficVolume": 4
+            },
+            "renameByName": {
+              "TrafficVolume": "Traffic Volume"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "Interface"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 39
+      },
+      "id": 100,
+      "panels": [
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byType",
+                  "options": "number"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "bytes"
+                  },
+                  {
+                    "id": "color",
+                    "value": {
+                      "mode": "continuous-GrYlRd"
+                    }
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Interface\\Protocol"
+                },
+                "properties": [
+                  {
+                    "id": "displayName",
+                    "value": "Interface"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "text",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "auto"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 24,
+            "x": 0,
+            "y": 40
+          },
+          "id": 7,
+          "options": {},
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "InInterfaceID",
+                  "text": "InterfaceID",
+                  "type": "number"
+                },
+                {
+                  "selector": "Protocol",
+                  "type": "string"
+                },
+                {
+                  "selector": "TrafficVolume",
+                  "type": "number"
+                }
+              ],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_PC_ODATA4}"
+              },
+              "filters": [],
+              "format": "table",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "",
+              "source": "url",
+              "type": "csv",
+              "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv})) and InInterfaceID ne -1&$apply=groupby((InInterfaceID,Protocol),aggregate(Bytes mul 1.0 with sum as TrafficVolume))&$orderby=TrafficVolume desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+              "url_options": {
+                "method": "GET"
+              }
+            },
+            {
+              "columns": [
+                {
+                  "selector": "OutInterfaceID",
+                  "text": "InterfaceID",
+                  "type": "number"
+                },
+                {
+                  "selector": "Protocol",
+                  "type": "string"
+                },
+                {
+                  "selector": "TrafficVolume",
+                  "type": "number"
+                }
+              ],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_PC_ODATA4}"
+              },
+              "filters": [],
+              "format": "table",
+              "parser": "backend",
+              "refId": "B",
+              "root_selector": "",
+              "source": "url",
+              "type": "csv",
+              "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv})) and OutInterfaceID ne -1&$apply=groupby((OutInterfaceID,Protocol),aggregate(Bytes mul 1.0 with sum as TrafficVolume))&$orderby=TrafficVolume desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+              "url_options": {
+                "method": "GET"
+              }
+            },
+            {
+              "refId": "C",
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_PC_ODATA4}"
+              },
+              "type": "json",
+              "source": "url",
+              "parser": "backend",
+              "format": "table",
+              "root_selector": "$map(value, function($v){{\"ID\":$v.ID,\"N\":$v.flowdevice.Name & \" \" & $v.Name}})",
+              "filters": [],
+              "url": "/groups(${InterfaceGroup:raw})/flowinboundinterfaces?$expand=flowdevice($select=Name)&$select=ID,Name&$top=250&$format=json",
+              "url_options": {
+                "method": "GET"
+              },
+              "columns": [
+                {
+                  "selector": "ID",
+                  "text": "InterfaceID",
+                  "type": "number"
+                },
+                {
+                  "selector": "N",
+                  "text": "Interface",
+                  "type": "string"
+                }
+              ]
+            }
+          ],
+          "title": "Interfaces & Protocols - Heatmap Table",
+          "transformations": [
+            {
+              "id": "merge",
+              "filter": {
+                "id": "byRefId",
+                "options": "A|B"
+              },
+              "options": {}
+            },
+            {
+              "id": "joinByField",
+              "options": {
+                "byField": "InterfaceID",
+                "mode": "outerTabular"
+              }
+            },
+            {
+              "id": "filterByValue",
+              "options": {
+                "filters": [
+                  {
+                    "config": {
+                      "id": "isNotNull",
+                      "options": {}
+                    },
+                    "fieldName": "TrafficVolume"
+                  }
+                ],
+                "match": "all",
+                "type": "include"
+              }
+            },
+            {
+              "id": "merge",
+              "options": {}
+            },
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "InterfaceID": true
+                },
+                "renameByName": {
+                  "TrafficVolume": "Traffic Volume"
+                }
+              }
+            },
+            {
+              "id": "groupingToMatrix",
+              "options": {
+                "columnField": "Protocol",
+                "emptyValue": "empty",
+                "rowField": "Interface",
+                "valueField": "Traffic Volume"
+              }
+            }
+          ],
+          "type": "table"
+        },
+        {
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 6,
+            "x": 0,
+            "y": 49
+          },
+          "id": 9,
+          "options": {
+            "displayLabels": [
+              "name",
+              "percent"
+            ],
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "pieType": "donut",
+            "reduceOptions": {
+              "calcs": [],
+              "values": true
+            },
+            "text": {
+              "titleSize": 12,
+              "valueSize": 12
+            }
+          },
+          "targets": [
+            {
+              "columns": [
+                {
+                  "selector": "Protocol",
+                  "type": "string"
+                },
+                {
+                  "selector": "TotalBytes",
+                  "type": "number"
+                }
+              ],
+              "datasource": {
+                "type": "yesoreyeram-infinity-datasource",
+                "uid": "${DS_PC_ODATA4}"
+              },
+              "filters": [],
+              "format": "table",
+              "parser": "backend",
+              "refId": "A",
+              "root_selector": "",
+              "source": "url",
+              "type": "csv",
+              "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and (InInterfaceID in (${IfaceInIDs:csv}) or OutInterfaceID in (${IfaceOutIDs:csv})) and (InInterfaceID eq ${FlowInterface} or OutInterfaceID eq ${FlowInterface})&$apply=groupby((Protocol),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=20&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+              "url_options": {
+                "method": "GET"
+              }
+            }
+          ],
+          "title": "${FlowInterface:text}",
+          "type": "piechart",
+          "repeat": "FlowInterface",
+          "repeatDirection": "h",
+          "maxPerRow": 4
+        }
+      ],
+      "title": "Additional Views",
+      "type": "row"
+    }
+  ],
+  "refresh": "auto",
+  "schemaVersion": 39,
+  "tags": [
+    "network-flow",
+    "odata4",
+    "grafana-reports",
+    "dashboard-flow2-pack"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "InterfaceGroup",
+        "label": "Interface Group",
+        "type": "query",
+        "hide": 0,
+        "multi": false,
+        "includeAll": false,
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "refresh": 2,
+        "sort": 0,
+        "options": [],
+        "current": {},
+        "definition": "/groups?$filter=Name eq 'Interface Groups' and GroupType eq 'automatic'&$select=GroupChildren,GroupChildrenIDs&$top=1&$format=json",
+        "query": {
+          "queryType": "infinity",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "parser": "backend",
+            "format": "table",
+            "root_selector": "$map($eval(value[0].GroupChildrenIDs), function($v,$i){{\"ID\":$string($v),\"Name\":$eval(value[0].GroupChildren)[$i]}})",
+            "filters": [],
+            "url": "/groups?$filter=Name eq 'Interface Groups' and GroupType eq 'automatic'&$select=GroupChildren,GroupChildrenIDs&$top=1&$format=json",
+            "url_options": {
+              "method": "GET"
+            },
+            "columns": [
+              {
+                "selector": "Name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "ID",
+                "text": "__value",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "current": {
+          "text": "All",
+          "value": "Bytes ge 0"
+        },
+        "includeAll": false,
+        "label": "Protocol",
+        "multi": false,
+        "name": "Protocol",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "Bytes ge 0"
+          },
+          {
+            "selected": false,
+            "text": "ICMP",
+            "value": "Protocol eq 'ICMP'"
+          },
+          {
+            "selected": false,
+            "text": "TCP-3389",
+            "value": "Protocol eq 'TCP-3389'"
+          },
+          {
+            "selected": false,
+            "text": "ssh",
+            "value": "Protocol eq 'ssh'"
+          },
+          {
+            "selected": false,
+            "text": "http",
+            "value": "Protocol eq 'http'"
+          },
+          {
+            "selected": false,
+            "text": "https",
+            "value": "Protocol eq 'https'"
+          },
+          {
+            "selected": false,
+            "text": "UDP-3239",
+            "value": "Protocol eq 'UDP-3239'"
+          },
+          {
+            "selected": false,
+            "text": "telnet",
+            "value": "Protocol eq 'telnet'"
+          },
+          {
+            "selected": false,
+            "text": "echo",
+            "value": "Protocol eq 'echo'"
+          },
+          {
+            "selected": false,
+            "text": "snmp",
+            "value": "Protocol eq 'snmp'"
+          },
+          {
+            "selected": false,
+            "text": "dns",
+            "value": "Protocol eq 'dns'"
+          },
+          {
+            "selected": false,
+            "text": "TCP-8080",
+            "value": "Protocol eq 'TCP-8080'"
+          },
+          {
+            "selected": false,
+            "text": "UDP-16386",
+            "value": "Protocol eq 'UDP-16386'"
+          },
+          {
+            "selected": false,
+            "text": "UDP-1900",
+            "value": "Protocol eq 'UDP-1900'"
+          },
+          {
+            "selected": false,
+            "text": "bgp",
+            "value": "Protocol eq 'bgp'"
+          },
+          {
+            "selected": false,
+            "text": "ntp",
+            "value": "Protocol eq 'ntp'"
+          },
+          {
+            "selected": false,
+            "text": "UDP-1967",
+            "value": "Protocol eq 'UDP-1967'"
+          }
+        ],
+        "query": "All : Bytes ge 0,ICMP : Protocol eq 'ICMP',TCP-3389 : Protocol eq 'TCP-3389',ssh : Protocol eq 'ssh',http : Protocol eq 'http',https : Protocol eq 'https',UDP-3239 : Protocol eq 'UDP-3239',telnet : Protocol eq 'telnet',echo : Protocol eq 'echo',snmp : Protocol eq 'snmp',dns : Protocol eq 'dns',TCP-8080 : Protocol eq 'TCP-8080',UDP-16386 : Protocol eq 'UDP-16386',UDP-1900 : Protocol eq 'UDP-1900',bgp : Protocol eq 'bgp',ntp : Protocol eq 'ntp',UDP-1967 : Protocol eq 'UDP-1967'",
+        "type": "custom"
+      },
+      {
+        "name": "FlowInterface",
+        "label": "Interface",
+        "type": "query",
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "definition": "/flowinboundinterfaces?$select=ID,Name&$expand=flowdevice($select=Name)&$orderby=ID&$top=500&$format=json",
+        "hide": 2,
+        "multi": true,
+        "includeAll": true,
+        "refresh": 1,
+        "sort": 0,
+        "regex": "",
+        "options": [],
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "query": {
+          "queryType": "infinity",
+          "infinityQuery": {
+            "type": "json",
+            "parser": "backend",
+            "source": "url",
+            "format": "table",
+            "url": "/flowinboundinterfaces?$select=ID,Name&$expand=flowdevice($select=Name)&$orderby=ID&$top=500&$format=json",
+            "root_selector": "$map(value, function($v){{\"ID\":$string($v.ID),\"Name\":$v.Name,\"flowdevice\":$v.flowdevice}})",
+            "refId": "variable",
+            "filters": [],
+            "url_options": {
+              "method": "GET"
+            },
+            "columns": [
+              {
+                "selector": "ID",
+                "text": "__value",
+                "type": "string"
+              },
+              {
+                "selector": "flowdevice.Name",
+                "text": "Device",
+                "type": "string"
+              },
+              {
+                "selector": "Name",
+                "text": "Interface",
+                "type": "string"
+              }
+            ],
+            "computed_columns": [
+              {
+                "selector": "Device + ' ' + Interface",
+                "text": "__text",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "IfaceInIDs",
+        "label": "Inbound interface IDs",
+        "type": "query",
+        "hide": 2,
+        "multi": true,
+        "includeAll": true,
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "options": [],
+        "current": {},
+        "definition": "/groups(${InterfaceGroup:raw})/flowinboundinterfaces?$select=ID&$top=250&$format=json",
+        "query": {
+          "queryType": "infinity",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "parser": "backend",
+            "format": "table",
+            "root_selector": "$append($map(value, function($v){{\"ID\":$string($v.ID)}}),[{\"ID\":\"0\"}])",
+            "filters": [],
+            "url": "/groups(${InterfaceGroup:raw})/flowinboundinterfaces?$select=ID&$top=250&$format=json",
+            "url_options": {
+              "method": "GET"
+            },
+            "columns": [
+              {
+                "selector": "ID",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "IfaceOutIDs",
+        "label": "Outbound interface IDs",
+        "type": "query",
+        "hide": 2,
+        "multi": true,
+        "includeAll": true,
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "options": [],
+        "current": {},
+        "definition": "/groups(${InterfaceGroup:raw})/flowoutboundinterfaces?$select=ID&$top=250&$format=json",
+        "query": {
+          "queryType": "infinity",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "parser": "backend",
+            "format": "table",
+            "root_selector": "$append($map(value, function($v){{\"ID\":$string($v.ID)}}),[{\"ID\":\"0\"}])",
+            "filters": [],
+            "url": "/groups(${InterfaceGroup:raw})/flowoutboundinterfaces?$select=ID&$top=250&$format=json",
+            "url_options": {
+              "method": "GET"
+            },
+            "columns": [
+              {
+                "selector": "ID",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Top Protocols by Interface Group",
+  "uid": "curated-netflow-top-protocols",
+  "version": 1
+}

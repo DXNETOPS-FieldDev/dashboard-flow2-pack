@@ -1,0 +1,11 @@
+{
+  "root": "NetOps Flow2",
+  "root_dashboards": [
+    "netflow-overview.json",
+    "netflow-conversations.json",
+    "netflow-conversation-detail.json",
+    "netflow-group-conversations.json",
+    "netflow-top-protocols.json"
+  ],
+  "folders": []
+}

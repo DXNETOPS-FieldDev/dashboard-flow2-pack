@@ -1,0 +1,1386 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PC_ODATA4",
+      "label": "NetOps OData4",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "yesoreyeram-infinity-datasource",
+      "pluginName": "Infinity"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "datasource",
+      "id": "yesoreyeram-infinity-datasource",
+      "name": "Infinity",
+      "version": ""
+    }
+  ],
+  "id": null,
+  "panels": [
+    {
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 100,
+      "options": {
+        "content": "Pick a **Source Group** and a **Destination Group** (PC device groups). Flows are matched on the member devices' primary IP addresses: `SourceIP` must belong to the source group and `DestinationIP` to the destination group. Panels are empty when a group's members never appear as flow hosts. **Click a row in the Conversations table** to redraw the two trend graphs for just that conversation; choose *All* in the Conversation dropdown to reset.",
+        "mode": "markdown"
+      },
+      "title": "",
+      "type": "text"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 3
+      },
+      "id": 1,
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote}) and DestinationIP in (${DstIPs:singlequote})&$apply=aggregate(Bytes mul 1.0 with sum as TotalBytes)&$top=1&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Traffic: Source → Destination",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 3
+      },
+      "id": 2,
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Flows",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote}) and DestinationIP in (${DstIPs:singlequote})&$apply=aggregate(FlowCount with sum as Flows)&$top=1&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Flows: Source → Destination",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 3
+      },
+      "id": 3,
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${DstIPs:singlequote}) and DestinationIP in (${SrcIPs:singlequote})&$apply=aggregate(Bytes mul 1.0 with sum as TotalBytes)&$top=1&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Return Traffic: Destination → Source",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 3
+      },
+      "id": 4,
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Flows",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${DstIPs:singlequote}) and DestinationIP in (${SrcIPs:singlequote})&$apply=aggregate(FlowCount with sum as Flows)&$top=1&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Return Flows: Destination → Source",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Traffic Volume"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Application"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "Unclassified"
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 19
+      },
+      "id": 5,
+      "options": {},
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "UserDefinedAppName",
+              "text": "OverrideName",
+              "type": "string"
+            },
+            {
+              "selector": "DestinationPort",
+              "type": "string"
+            },
+            {
+              "selector": "TrafficVolume",
+              "type": "number"
+            },
+            {
+              "selector": "Flows",
+              "type": "number"
+            },
+            {
+              "selector": "ApplicationID",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote}) and DestinationIP in (${DstIPs:singlequote}) and UserDefinedOverride eq true&$apply=groupby((UserDefinedAppName,ApplicationID,DestinationPort),aggregate(Bytes mul 1.0 with sum as TrafficVolume,FlowCount with sum as Flows))&$orderby=TrafficVolume desc&$top=1000&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "ApplicationID",
+              "type": "string"
+            },
+            {
+              "selector": "DestinationPort",
+              "type": "string"
+            },
+            {
+              "selector": "TrafficVolume",
+              "type": "number"
+            },
+            {
+              "selector": "Flows",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "B",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote}) and DestinationIP in (${DstIPs:singlequote}) and UserDefinedOverride eq false&$apply=groupby((ApplicationID,DestinationPort),aggregate(Bytes mul 1.0 with sum as TrafficVolume,FlowCount with sum as Flows))&$orderby=TrafficVolume desc&$top=50&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "ID",
+              "text": "ApplicationID",
+              "type": "string"
+            },
+            {
+              "selector": "Name",
+              "text": "CatalogName",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "C",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowapplications?$select=ID,Name&$top=2000&$format=text/csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Top applications, with port",
+      "transformations": [
+        {
+          "filter": {
+            "id": "byRefId",
+            "options": "A|B"
+          },
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "ApplicationID",
+            "mode": "outerTabular"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Application",
+            "mode": "reduceRow",
+            "reduce": {
+              "include": [
+                "OverrideName",
+                "CatalogName"
+              ],
+              "reducer": "firstNotNull"
+            }
+          }
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "filters": [
+              {
+                "config": {
+                  "id": "isNotNull",
+                  "options": {}
+                },
+                "fieldName": "TrafficVolume"
+              }
+            ],
+            "match": "all",
+            "type": "include"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Application": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "DestinationPort": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "TrafficVolume": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              },
+              "Flows": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "ApplicationID": true,
+              "CatalogName": true,
+              "OverrideName": true
+            },
+            "indexByName": {
+              "Application": 0,
+              "DestinationPort": 1,
+              "Flows (sum)": 2,
+              "TrafficVolume (sum)": 3
+            },
+            "renameByName": {
+              "DestinationPort": "Port",
+              "TrafficVolume (sum)": "Traffic Volume",
+              "Flows (sum)": "Flows"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "desc": true,
+                "field": "Traffic Volume"
+              }
+            ]
+          }
+        },
+        {
+          "id": "limit",
+          "options": {
+            "limitField": 20
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "description": "Narrows to the conversation selected by clicking a row in the Conversations table.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 25,
+            "stacking": {
+              "mode": "normal"
+            }
+          },
+          "displayName": "${__field.labels.DestinationPort}",
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"0\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Unclassified-0"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"3389\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "rdp-3389"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"22\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "ssh-22"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"80\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "http-80"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"443\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "https-443"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"23\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "telnet-23"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"3239\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "apparenet-ui-3239"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"7\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "echo-7"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"161\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "snmp-161"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"53\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "dns-53"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"8080\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "HyperText Transfer Protocol-8080"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes {DestinationPort=\"123\"}"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "ntp-123"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 19
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Timestamp",
+              "type": "timestamp_epoch_s"
+            },
+            {
+              "selector": "DestinationPort",
+              "type": "string"
+            },
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "timeseries",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote}) and DestinationIP in (${DstIPs:singlequote}) and (${Conversation:raw})&$apply=groupby((Timestamp,DestinationPort),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=Timestamp asc&$top=20000&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Application traffic over time",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Show trends for this conversation",
+              "url": "d/${__dashboard.uid}?${SourceGroup:queryparam}&${DestinationGroup:queryparam}&var-Conversation=SourceIP eq '${__data.fields[\"SourceIP\"]}' and SourcePort eq ${__data.fields[\"SourcePort\"]} and DestinationIP eq '${__data.fields[\"DestinationIP\"]}' and DestinationPort eq ${__data.fields[\"DestinationPort\"]} and Protocol eq '${__data.fields[\"Protocol\"]}'&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SourceIP"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Source"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SourcePort"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Src Port"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DestinationIP"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Destination"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DestinationPort"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Dst Port"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Traffic Volume"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgUtilIn"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg Util In"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgUtilOut"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg Util Out"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalBytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "id": 7,
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "SourceIP",
+              "type": "string"
+            },
+            {
+              "selector": "SourcePort",
+              "type": "string"
+            },
+            {
+              "selector": "DestinationIP",
+              "type": "string"
+            },
+            {
+              "selector": "DestinationPort",
+              "type": "string"
+            },
+            {
+              "selector": "Protocol",
+              "type": "string"
+            },
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            },
+            {
+              "selector": "AvgUtilIn",
+              "type": "number"
+            },
+            {
+              "selector": "AvgUtilOut",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote}) and DestinationIP in (${DstIPs:singlequote})&$apply=groupby((SourceIP,SourcePort,DestinationIP,DestinationPort,Protocol),aggregate(Bytes mul 1.0 with sum as TotalBytes,BandwidthUtilIn with average as AvgUtilIn,BandwidthUtilOut with average as AvgUtilOut))&$orderby=TotalBytes desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Conversations, with source and destination ports",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "AvgUtilIn": 6,
+              "AvgUtilOut": 7,
+              "DestinationIP": 2,
+              "DestinationPort": 3,
+              "Protocol": 4,
+              "SourceIP": 0,
+              "SourcePort": 1,
+              "TotalBytes": 5
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Traffic Volume"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 29
+      },
+      "id": 8,
+      "options": {},
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "TypeOfService",
+              "type": "string"
+            },
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            },
+            {
+              "selector": "AvgIn",
+              "type": "number"
+            },
+            {
+              "selector": "AvgOut",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote}) and DestinationIP in (${DstIPs:singlequote})&$apply=groupby((TypeOfService),aggregate(Bytes mul 1.0 with sum as TotalBytes,BandwidthUtilIn with average as AvgIn,BandwidthUtilOut with average as AvgOut))&$orderby=TotalBytes desc&$top=20&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Traffic by DSCP / ToS",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "AvgIn": "Avg Util In",
+              "AvgOut": "Avg Util Out",
+              "TotalBytes": "Traffic Volume",
+              "TypeOfService": "ToS"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_PC_ODATA4}"
+      },
+      "description": "Narrows to the conversation selected by clicking a row in the Conversations table.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 25,
+            "stacking": {
+              "mode": "normal"
+            }
+          },
+          "displayName": "ToS ${__field.labels.TypeOfService}",
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 29
+      },
+      "id": 9,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "Timestamp",
+              "type": "timestamp_epoch_s"
+            },
+            {
+              "selector": "TypeOfService",
+              "type": "string"
+            },
+            {
+              "selector": "TotalBytes",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_PC_ODATA4}"
+          },
+          "filters": [],
+          "format": "timeseries",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "csv",
+          "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote}) and DestinationIP in (${DstIPs:singlequote}) and (${Conversation:raw})&$apply=groupby((Timestamp,TypeOfService),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=Timestamp asc&$top=20000&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "DSCP / ToS over time",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5m",
+  "schemaVersion": 39,
+  "tags": [
+    "network-flow",
+    "odata4",
+    "grafana-reports",
+    "dashboard-flow2-pack"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "definition": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds}&$apply=groupby((SourceIP),aggregate(Bytes mul 1.0 with sum as B))&$orderby=B desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+        "hide": 2,
+        "includeAll": true,
+        "label": "Flow Source IPs",
+        "multi": true,
+        "name": "FlowSrcIPs",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [
+              {
+                "selector": "SourceIP",
+                "type": "string"
+              }
+            ],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "",
+            "source": "url",
+            "type": "csv",
+            "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds}&$apply=groupby((SourceIP),aggregate(Bytes mul 1.0 with sum as B))&$orderby=B desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+            "url_options": {
+              "method": "GET"
+            }
+          },
+          "queryType": "infinity"
+        },
+        "refresh": 2,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "definition": "/groups?$filter=DeviceCount gt 0 and devices/any(d:d/PrimaryIPAddress in (${FlowSrcIPs:singlequote}))&$select=ID,Name&$orderby=Name&$top=500&$format=json",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Source Group",
+        "multi": false,
+        "name": "SourceGroup",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [
+              {
+                "selector": "Name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "ID",
+                "text": "__value",
+                "type": "string"
+              }
+            ],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "value",
+            "source": "url",
+            "type": "json",
+            "url": "/groups?$filter=DeviceCount gt 0 and devices/any(d:d/PrimaryIPAddress in (${FlowSrcIPs:singlequote}))&$select=ID,Name&$orderby=Name&$top=500&$format=json",
+            "url_options": {
+              "method": "GET"
+            }
+          },
+          "queryType": "infinity"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "definition": "/groups(${SourceGroup:raw})/devices?$filter=PrimaryIPAddress ne null&$select=PrimaryIPAddress&$top=250&$format=json",
+        "hide": 2,
+        "includeAll": true,
+        "label": "Source IPs",
+        "multi": true,
+        "name": "SrcIPs",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [
+              {
+                "selector": "PrimaryIPAddress",
+                "type": "string"
+              }
+            ],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "value",
+            "source": "url",
+            "type": "json",
+            "url": "/groups(${SourceGroup:raw})/devices?$filter=PrimaryIPAddress ne null&$select=PrimaryIPAddress&$top=250&$format=json",
+            "url_options": {
+              "method": "GET"
+            }
+          },
+          "queryType": "infinity"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "definition": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote})&$apply=groupby((DestinationIP),aggregate(Bytes mul 1.0 with sum as B))&$orderby=B desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+        "hide": 2,
+        "includeAll": true,
+        "label": "Flow Destination IPs",
+        "multi": true,
+        "name": "FlowDstIPs",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [
+              {
+                "selector": "DestinationIP",
+                "type": "string"
+              }
+            ],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "",
+            "source": "url",
+            "type": "csv",
+            "url": "/flowconversationmfs?$filter=Timestamp ge ${__from:date:seconds} and Timestamp le ${__to:date:seconds} and SourceIP in (${SrcIPs:singlequote})&$apply=groupby((DestinationIP),aggregate(Bytes mul 1.0 with sum as B))&$orderby=B desc&$top=200&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+            "url_options": {
+              "method": "GET"
+            }
+          },
+          "queryType": "infinity"
+        },
+        "refresh": 2,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "definition": "/groups?$filter=DeviceCount gt 0 and devices/any(d:d/PrimaryIPAddress in (${FlowDstIPs:singlequote}))&$select=ID,Name&$orderby=Name&$top=500&$format=json",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Destination Group",
+        "multi": false,
+        "name": "DestinationGroup",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [
+              {
+                "selector": "Name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "ID",
+                "text": "__value",
+                "type": "string"
+              }
+            ],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "value",
+            "source": "url",
+            "type": "json",
+            "url": "/groups?$filter=DeviceCount gt 0 and devices/any(d:d/PrimaryIPAddress in (${FlowDstIPs:singlequote}))&$select=ID,Name&$orderby=Name&$top=500&$format=json",
+            "url_options": {
+              "method": "GET"
+            }
+          },
+          "queryType": "infinity"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "definition": "/groups(${DestinationGroup:raw})/devices?$filter=PrimaryIPAddress ne null&$select=PrimaryIPAddress&$top=250&$format=json",
+        "hide": 2,
+        "includeAll": true,
+        "label": "Destination IPs",
+        "multi": true,
+        "name": "DstIPs",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [
+              {
+                "selector": "PrimaryIPAddress",
+                "type": "string"
+              }
+            ],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "value",
+            "source": "url",
+            "type": "json",
+            "url": "/groups(${DestinationGroup:raw})/devices?$filter=PrimaryIPAddress ne null&$select=PrimaryIPAddress&$top=250&$format=json",
+            "url_options": {
+              "method": "GET"
+            }
+          },
+          "queryType": "infinity"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "All",
+          "value": "Bytes ge 0"
+        },
+        "includeAll": false,
+        "label": "Conversation (click a table row; All resets)",
+        "multi": false,
+        "name": "Conversation",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "Bytes ge 0"
+          }
+        ],
+        "query": "All : Bytes ge 0",
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Network Flow Group Conversations",
+  "uid": "curated-netflow-group-conversations",
+  "version": 8
+}

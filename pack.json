@@ -1,0 +1,102 @@
+{
+  "name": "dashboard-flow2-pack",
+  "title": "Flow2 Pack",
+  "version": "1.0.0",
+  "description": "NetFlow/IPFIX conversation and protocol dashboards for DX NetOps Performance Center flow data (OData4), via the Infinity datasource: overview, conversations, conversation detail, group conversations and top protocols by interface group.",
+  "technologies": [
+    "netflow",
+    "pc-odata4"
+  ],
+  "targets": [
+    "enterprise",
+    "portal"
+  ],
+  "requires": {
+    "grafana": ">=12.0.0",
+    "plugins": [
+      {
+        "id": "yesoreyeram-infinity-datasource",
+        "name": "Infinity",
+        "version": ">=3.0.0"
+      }
+    ]
+  },
+  "datasources": [
+    {
+      "input": "DS_PC_ODATA4",
+      "type": "yesoreyeram-infinity-datasource",
+      "label": "DX NetOps PC OData4",
+      "description": "Infinity datasource for Performance Center OData4, base URL ending at /pc/odata4/api (e.g. <scheme>://<portal-host>/pc/odata4/api). NetOps Portal's built-in 'NetOps OData for Default Tenant' datasource already has this form.",
+      "url_base_path": "/odata4/api"
+    }
+  ],
+  "dashboards": [
+    {
+      "slug": "netflow-overview",
+      "uid": "curated-netflow-overview",
+      "title": "Network Flow Overview",
+      "folder": null,
+      "file": "dashboards/netflow-overview.json"
+    },
+    {
+      "slug": "netflow-conversations",
+      "uid": "curated-netflow-conversations",
+      "title": "Network Flow Conversations",
+      "folder": null,
+      "file": "dashboards/netflow-conversations.json"
+    },
+    {
+      "slug": "netflow-conversation-detail",
+      "uid": "curated-netflow-conversation-detail",
+      "title": "Network Flow Conversation Detail",
+      "folder": null,
+      "file": "dashboards/netflow-conversation-detail.json"
+    },
+    {
+      "slug": "netflow-group-conversations",
+      "uid": "curated-netflow-group-conversations",
+      "title": "Network Flow Group Conversations",
+      "folder": null,
+      "file": "dashboards/netflow-group-conversations.json"
+    },
+    {
+      "slug": "netflow-top-protocols",
+      "uid": "curated-netflow-top-protocols",
+      "title": "Top Protocols by Interface Group",
+      "folder": null,
+      "file": "dashboards/netflow-top-protocols.json"
+    }
+  ],
+  "source": {
+    "repo": "DXNETOPS-FieldDev/netops-dashboard-studio",
+    "commit": "ee61770b6c6667475c0a2e88c4f88e8602abb707"
+  },
+  "verified_with": {
+    "enterprise": {
+      "date": "2026-12-08",
+      "netops": "25.4.12",
+      "grafana": "12.4.12",
+      "plugins": [
+        {
+          "id": "yesoreyeram-infinity-datasource",
+          "name": "Infinity",
+          "version": "4.1.1"
+        }
+      ],
+      "target": "Enterprise Grafana"
+    },
+    "portal": {
+      "date": "2026-12-08",
+      "netops": "25.4.12",
+      "grafana": "12.4.2",
+      "plugins": [
+        {
+          "id": "yesoreyeram-infinity-datasource",
+          "name": "Infinity",
+          "version": "3.6.0"
+        }
+      ],
+      "target": "NetOps Portal (embedded Grafana)"
+    }
+  }
+}
