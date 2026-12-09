@@ -1,7 +1,7 @@
 {
   "name": "dashboard-flow2-pack",
   "title": "Flow2 Pack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NetFlow/IPFIX conversation and protocol dashboards for DX NetOps Performance Center flow data (OData4), via the Infinity datasource: overview, conversations, conversation detail, group conversations and top protocols by interface group.",
   "technologies": [
     "netflow",
@@ -73,7 +73,7 @@
   },
   "verified_with": {
     "enterprise": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "netops": "25.4.12",
       "grafana": "12.4.12",
       "plugins": [
@@ -86,7 +86,7 @@
       "target": "Enterprise Grafana"
     },
     "portal": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "netops": "25.4.12",
       "grafana": "12.4.2",
       "plugins": [

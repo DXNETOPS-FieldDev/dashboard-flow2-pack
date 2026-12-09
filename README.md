@@ -4,7 +4,7 @@ NetFlow/IPFIX conversation and protocol dashboards for DX NetOps Performance Cen
 
 > **Generated repository.** This repo is built by [netops-dashboard-factory](https://github.com/DXNETOPS-FieldDev/netops-dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 1.0.0 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 1.0.1 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
@@ -28,15 +28,15 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 | Component | NetOps Portal (embedded Grafana) | Enterprise Grafana |
 |---|---|---|
-| Pack | 1.0.0 | 1.0.0 |
+| Pack | 1.0.1 | 1.0.1 |
 | DX NetOps | 25.4.12 | 25.4.12 |
 | Grafana | 12.4.2 | 12.4.12 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 | 4.1.1 |
 
 Verified:
 
-- **NetOps Portal (embedded Grafana)** (2026-12-08): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
-- **Enterprise Grafana** (2026-12-08): install with deploy.py, rendering, data, links between dashboards, drill-down to Performance Center and re-install.
+- **NetOps Portal (embedded Grafana)** (2026-12-09): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
+- **Enterprise Grafana** (2026-12-09): install with deploy.py, rendering, data, links between dashboards, drill-down to Performance Center and re-install.
 
 ## Known limitations
 
