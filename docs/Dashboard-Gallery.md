@@ -11,7 +11,7 @@ Traffic mix and top talkers, filterable by protocol, source and destination.
 
 **Answers:** Traffic mix and top talkers, filterable by protocol, source and destination
 
-`curated-netflow-overview` · folder *NetOps Flow2* · [dashboard JSON](../dashboards/netflow-overview.json) · [guide](netflow-overview.md)
+`curated-netflow-overview` · folder *NetOps Flow2 (Pack)* · [dashboard JSON](../dashboards/netflow-overview.json) · [guide](netflow-overview.md)
 
 ---
 
@@ -24,7 +24,7 @@ Which source/destination pairs carry the traffic.
 
 **Answers:** Which source/destination pairs carry the traffic
 
-`curated-netflow-conversations` · folder *NetOps Flow2* · [dashboard JSON](../dashboards/netflow-conversations.json) · [guide](netflow-conversations.md)
+`curated-netflow-conversations` · folder *NetOps Flow2 (Pack)* · [dashboard JSON](../dashboards/netflow-conversations.json) · [guide](netflow-conversations.md)
 
 ---
 
@@ -37,7 +37,7 @@ Everything about one conversation, both directions.
 
 **Answers:** Everything about one conversation, both directions
 
-`curated-netflow-conversation-detail` · folder *NetOps Flow2* · [dashboard JSON](../dashboards/netflow-conversation-detail.json) · [guide](netflow-conversation-detail.md)
+`curated-netflow-conversation-detail` · folder *NetOps Flow2 (Pack)* · [dashboard JSON](../dashboards/netflow-conversation-detail.json) · [guide](netflow-conversation-detail.md)
 
 ---
 
@@ -50,7 +50,7 @@ Traffic between two PC groups.
 
 **Answers:** Traffic between two PC groups
 
-`curated-netflow-group-conversations` · folder *NetOps Flow2* · [dashboard JSON](../dashboards/netflow-group-conversations.json) · [guide](netflow-group-conversations.md)
+`curated-netflow-group-conversations` · folder *NetOps Flow2 (Pack)* · [dashboard JSON](../dashboards/netflow-group-conversations.json) · [guide](netflow-group-conversations.md)
 
 ---
 
@@ -63,6 +63,6 @@ Protocols dominating a set of interfaces, with click-to-filter.
 
 **Answers:** Protocols dominating a set of interfaces, with click-to-filter
 
-`curated-netflow-top-protocols` · folder *NetOps Flow2* · [dashboard JSON](../dashboards/netflow-top-protocols.json) · [guide](netflow-top-protocols.md)
+`curated-netflow-top-protocols` · folder *NetOps Flow2 (Pack)* · [dashboard JSON](../dashboards/netflow-top-protocols.json) · [guide](netflow-top-protocols.md)
 
 ---

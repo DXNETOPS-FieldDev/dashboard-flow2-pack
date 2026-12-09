@@ -4,7 +4,7 @@ NetFlow/IPFIX conversation and protocol dashboards for DX NetOps Performance Cen
 
 > **Generated repository.** This repo is built by [netops-dashboard-factory](https://github.com/DXNETOPS-FieldDev/netops-dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 1.0.1 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 1.0.2 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
@@ -28,7 +28,7 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 | Component | NetOps Portal (embedded Grafana) | Enterprise Grafana |
 |---|---|---|
-| Pack | 1.0.1 | 1.0.1 |
+| Pack | 1.0.2 | 1.0.2 |
 | DX NetOps | 25.4.12 | 25.4.12 |
 | Grafana | 12.4.2 | 12.4.12 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 | 4.1.1 |
@@ -151,7 +151,7 @@ docs/screenshots/<slug>.png         dashboard screenshots
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](LICENSE). `deploy/portal/` contains the NetOps Portal dashboard importer (`netops-dashboard-util`), included unmodified with its author's permission; it is not covered by the MIT License.
 
 ## Support
 

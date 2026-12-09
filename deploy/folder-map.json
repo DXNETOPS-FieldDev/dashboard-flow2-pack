@@ -1,5 +1,5 @@
 {
-  "root": "NetOps Flow2",
+  "root": "NetOps Flow2 (Pack)",
   "root_dashboards": [
     "netflow-overview.json",
     "netflow-conversations.json",
